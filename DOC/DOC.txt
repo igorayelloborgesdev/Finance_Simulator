@@ -1,0 +1,85 @@
+.bolsa - yfinance
+.cdi diário - https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json
+.cdi diário novo - https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=29/03/1985&dataFinal=29/03/1995
+.IPCA diário - http://ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='PRECOS12_IPCAG12')
+.IGPM diário - http://ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='IGP12_IGPMG12')
+.SELIC diário - https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados?formato=json
+.Opções/Ações - https://www.youtube.com/watch?v=vUMr1lpzm4Q
+.Série histórica - https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/
+
+.Tarefas
+..Backend (API e banco de dados)
+...API Importar dados Setorial B3
+...API consultar segmento_classificacao
+...API consultar setor_economico
+...API consultar subsetor
+...API consultar segmento
+...API consultar empresas
+...API consultar IBovespa
+...API consultar CDI Mensal/ Diário
+...API consultar dados ação cada empresa Yahoo Finance
+...API consultar risco Beta
+...API consultar índice Sharpe
+...API consultar rentabilidade estimada
+...API consultar ação super/ sub - estimada
+...API consultar risco perda máxima
+...API atualizar CDI Mensal/ Diário
+...API atualizar IBovespa
+...API atualizar dados ação cada empresa Yahoo Finance
+...API consultar IPCA
+...API consultar IGPM
+...API consultar Selic
+...API consultar opções cada empresa
+...API Salvar estratégia - Compra venda ações
+...API Atualizar estratégia - Compra venda ações
+...API Salvar estratégia - Stop gain/ stop loss
+...API Atualizar estratégia - Stop gain/ stop loss
+...API consultar Ganhos/ perdas
+...API consultar correlações
+...API consultar solver
+...API consultar investimento carteira ações
+...API consultar Markowitz - covariância
+...API consultar fronteira eficiente
+...API consultar CAPM ação (agressiva, neutra, defensiva)
+
+..Frontend
+...Gráfico ações candlebar
+...Gráfico opções
+...Indicador Bandas de Bollinger
+...Indicador MACD – Moving Average Convergence and Divergence
+...Índice de Força Relativa – IFR ou RSI
+...Gráfico cdi
+...Gráfico Análise de risco
+...Gráfico Análise de risco Beta
+...Gráfico Análise de risco índice Sharpe
+...Gráfico Análise de risco perda máxima
+...Gráfico Análise de risco solver
+...Gráfico Bovespa
+...Gráfico segmento_classificacao
+...Gráfico setor_economico
+...Gráfico subsetor
+...Gráfico segmento
+...Gráfico empresas
+...Gráfico consultar IPCA
+...Gráfico consultar IGPM
+...Gráfico consultar Selic
+...Gráfico opções cada empresa
+...Gráfico risco Beta
+...Gráfico índice Sharpe
+...Gráfico risco perda máxima
+...Gráfico estratégia - Compra venda ações
+...Salvar estratégia - Compra venda ações
+...Atualizar estratégia - Compra venda ações
+...Salvar estratégia - Stop gain/ stop loss
+...Atualizar estratégia - Stop gain/ stop loss
+...Gráfico Ganhos/ perdas
+...Gráfico correlações
+...Gráfico risco X retorno
+...Gráfico rentabilidade estimada
+...Gráfico ação super/ sub - estimada
+...Gráfico investimento carteira ações
+...Gráfico Markowitz - covariância
+...Gráfico fronteira eficiente
+...Gráfico CAPM ação (agressiva, neutra, defensiva)
+...Montar estratégia
+...Salvar estratégia
