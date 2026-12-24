@@ -120,3 +120,4 @@ def importar_cdi():
 
     finally:
         conn.close()
+

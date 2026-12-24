@@ -9,4 +9,5 @@ yfinance
 uuid
 debugpy
 numpy 
-requests
+sqlalchemy
+python-multipart

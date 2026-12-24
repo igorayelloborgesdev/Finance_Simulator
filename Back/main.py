@@ -1,8 +1,20 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, UploadFile, File
 from datetime import date
 import pyodbc
 import os
 from cdi_service import importar_cdi
+from sqlalchemy import create_engine, text
+from sqlalchemy.engine import URL
+from openpyxl import load_workbook
+from io import BytesIO
+import re
+
+from segmento_classificacao import importar_segmento_classificacao
+from setor_economico import importar_setor_economico
+from subsetor import importar_subsetor
+from segmento import importar_segmento
+from segmento_classificacao import importar_segmento_classificacao
+from empresa import importar_empresas
 
 from ibov_service import (
     importar_ibov,
@@ -148,3 +160,133 @@ def importar():
             status_code=500,
             detail=str(e)
         )        
+        
+@app.post("/importar-setor-economico")
+async def importar_setores(
+    arquivo: UploadFile = File(...)
+):
+
+    if not arquivo.filename or not arquivo.filename.lower().endswith(".xlsx"):
+        raise HTTPException(
+            status_code=400,
+            detail="O arquivo deve ser do tipo .xlsx"
+        )
+
+    try:
+        conteudo = await arquivo.read()
+
+        resultado = importar_setor_economico(
+            conteudo
+        )
+
+        return resultado
+
+    except Exception:
+        raise HTTPException(
+            status_code=500,
+            detail="Erro ao importar os setores econômicos."
+        )        
+        
+@app.post("/importar-subsetor")
+async def importar_subsetores(
+    arquivo: UploadFile = File(...)
+):
+
+    if not arquivo.filename or not arquivo.filename.lower().endswith(".xlsx"):
+        raise HTTPException(
+            status_code=400,
+            detail="O arquivo deve ser do tipo .xlsx"
+        )
+
+    try:
+        conteudo = await arquivo.read()
+
+        resultado = importar_subsetor(conteudo)
+
+        return resultado
+
+    except Exception:
+        raise HTTPException(
+            status_code=500,
+            detail="Erro ao importar os subsetores."
+        )        
+        
+@app.post("/importar-segmento")
+async def importar_segmentos(
+    arquivo: UploadFile = File(...)
+):
+
+    if not arquivo.filename or not arquivo.filename.lower().endswith(".xlsx"):
+        raise HTTPException(
+            status_code=400,
+            detail="O arquivo deve ser do tipo .xlsx"
+        )
+
+    try:
+        conteudo = await arquivo.read()
+
+        resultado = importar_segmento(conteudo)
+
+        return resultado
+
+    except Exception:
+        raise HTTPException(
+            status_code=500,
+            detail="Erro ao importar os segmentos."
+        )        
+
+
+@app.post("/importar-segmento-classificacao")
+async def importar_classificacoes(
+    arquivo: UploadFile = File(...)
+):
+
+    if not arquivo.filename or not arquivo.filename.lower().endswith(".xlsx"):
+        raise HTTPException(
+            status_code=400,
+            detail="O arquivo deve ser do tipo .xlsx"
+        )
+
+    try:
+        conteudo = await arquivo.read()
+
+        resultado = importar_segmento_classificacao(conteudo)
+
+        return resultado
+
+    except Exception:
+        raise HTTPException(
+            status_code=500,
+            detail="Erro ao importar as classificações."
+        )        
+        
+@app.post("/importar-empresas")
+async def importar_empresas_excel(
+    arquivo: UploadFile = File(...)
+):
+
+    if not arquivo.filename or not arquivo.filename.lower().endswith(".xlsx"):
+        raise HTTPException(
+            status_code=400,
+            detail="O arquivo deve ser do tipo .xlsx"
+        )
+
+    try:
+        conteudo = await arquivo.read()
+
+        resultado = importar_empresas(conteudo)
+
+        return resultado
+
+    except ValueError as erro:
+        raise HTTPException(
+            status_code=400,
+            detail=str(erro)
+        )
+
+    except Exception:
+        raise HTTPException(
+            status_code=500,
+            detail="Erro ao importar empresas."
+        )        
+        
